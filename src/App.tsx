@@ -1,8 +1,25 @@
+import { portfolio } from './data/portfolio'
+import Header from './components/Header'
+import Hero from './components/Hero'
+import About from './components/About'
+import Skills from './components/Skills'
+import Projects from './components/Projects'
+import Contact from './components/Contact'
+import Footer from './components/Footer'
+
 function App() {
   return (
-    <main className="min-h-screen">
-      <h1 className="p-8 text-2xl font-semibold">Portfolio</h1>
-    </main>
+    <div className="min-h-screen">
+      <Header name={portfolio.name} nav={portfolio.nav} />
+      <main>
+        <Hero name={portfolio.name} title={portfolio.title} />
+        <About bio={portfolio.bio} />
+        <Skills skills={portfolio.skills} />
+        <Projects projects={portfolio.projects} />
+        <Contact email={portfolio.email} social={portfolio.social} />
+      </main>
+      <Footer name={portfolio.name} />
+    </div>
   )
 }
 
